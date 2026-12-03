@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GORILLA.BAS</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect fill='%230000aa' width='16' height='16'/%3E%3Cpath fill='%23ffe14a' d='M3 9c2-4 8-4 10 0-2 1-3 3-5 3S5 10 3 9z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app">
+    <header id="bar">
+      <nav id="menus" aria-label="Menu">
+        <button type="button" data-menu="file" aria-expanded="false"><u>F</u>ile</button>
+        <button type="button" data-menu="edit" aria-expanded="false"><u>E</u>dit</button>
+        <button type="button" data-menu="view" aria-expanded="false"><u>V</u>iew</button>
+        <button type="button" data-menu="search" aria-expanded="false"><u>S</u>earch</button>
+        <button type="button" data-menu="run" aria-expanded="false"><u>R</u>un</button>
+        <button type="button" data-menu="debug" aria-expanded="false"><u>D</u>ebug</button>
+        <button type="button" data-menu="options" aria-expanded="false"><u>O</u>ptions</button>
+        <button type="button" data-menu="help" aria-expanded="false"><u>H</u>elp</button>
+      </nav>
+      <div id="title">GORILLA.BAS</div>
+    </header>
+    <div id="stage">
+      <div id="editor">
+        <div id="gutter" aria-hidden="true"></div>
+        <div id="layers">
+          <pre id="hi" aria-hidden="true"></pre>
+          <label class="sr" for="code">GORILLA.BAS listing</label>
+          <textarea id="code" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" wrap="off" aria-label="GORILLA.BAS listing"></textarea>
+        </div>
+      </div>
+      <div id="game">
+        <div id="viewport">
+          <canvas id="screen" width="640" height="400"></canvas>
+        </div>
+        <form id="hud" autocomplete="off">
+          <div id="who">You</div>
+          <label>Angle <input id="angle" inputmode="numeric" maxlength="3" aria-label="Angle"></label>
+          <label>Velocity <input id="velocity" inputmode="numeric" maxlength="3" aria-label="Velocity"></label>
+          <button type="submit" class="push" id="throw">Throw</button>
+        </form>
+      </div>
+    </div>
+    <footer id="status">
+      <span id="status-left">Shift+F5=Run</span>
+      <span id="status-right">
+        <span id="pos">Ln 1, Col 1</span>
+        <button type="button" id="sound">Sound</button>
+      </span>
+    </footer>
+  </div>
+  <div id="menu-pop" hidden></div>
+  <form id="find-box" hidden>
+    <label>Find <input id="find-input" aria-label="Find"></label>
+    <button type="button" class="push" id="find-go">OK</button>
+  </form>
+  <div id="modal" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="dialog-title" id="modal-title"></div>
+      <div class="dialog-body" id="modal-body"></div>
+      <div class="dialog-actions">
+        <button type="button" class="push" id="modal-ok">OK</button>
+        <button type="button" class="push" id="modal-cancel" hidden>Cancel</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/listing.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/city.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

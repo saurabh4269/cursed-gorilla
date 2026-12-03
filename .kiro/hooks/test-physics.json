@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Retest the match rules",
+      "description": "When the listing parser, the shot solver, or the skyline changes, rerun the node tests.",
+      "trigger": "PostFileSave",
+      "matcher": "js/(listing|physics|city)\\.js$",
+      "action": {
+        "type": "command",
+        "command": "node --test test/physics.test.js"
+      }
+    }
+  ]
+}

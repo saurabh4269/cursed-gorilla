@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Keep the listing original",
+      "description": "The on-screen BASIC program is original. It must stay parseable and must not be replaced with Microsoft's GORILLA.BAS.",
+      "trigger": "PostFileSave",
+      "matcher": "js/listing\\.js$",
+      "action": {
+        "type": "agent",
+        "prompt": "js/listing.js holds Cursed Gorilla's own BASIC listing. Do not paste Microsoft's GORILLA.BAS or any other Microsoft source. Keep CONST GRAVITY#, CONST WIND#, CONST MANNERS, CONST FUSE, and CONST SKY parseable by parseListing, and keep hauntStep able to reach GRAVITY# = 0.480, MANNERS = 0, and SKY = 0."
+      }
+    }
+  ]
+}
